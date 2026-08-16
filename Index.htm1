@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSC Study Buddy</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f1f5f9;
+  color:#172554;
+}
+header{
+  background:#1e3a5f;
+  color:white;
+  padding:22px;
+  text-align:center;
+}
+.container{
+  max-width:700px;
+  margin:auto;
+  padding:20px;
+}
+.card{
+  background:white;
+  padding:20px;
+  margin:15px 0;
+  border-radius:18px;
+  box-shadow:0 3px 12px #0002;
+}
+input,select,button{
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  box-sizing:border-box;
+  border-radius:10px;
+  border:1px solid #ccd5e0;
+  font-size:16px;
+}
+button{
+  background:#2563eb;
+  color:white;
+  border:0;
+  font-weight:bold;
+}
+.subject{
+  padding:18px;
+  margin:10px 0;
+  border-radius:14px;
+  background:#e0f2fe;
+  cursor:pointer;
+  font-size:18px;
+}
+.hidden{display:none}
+.timer{
+  font-size:48px;
+  text-align:center;
+  margin:25px 0;
+}
+.note{
+  background:#fef3c7;
+  padding:15px;
+  border-radius:12px;
+  margin:10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>📚 SSC Study Buddy</h1>
+<p>Study • Practice • Improve</p>
+</header>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div id="login" class="card">
+<h2>Welcome 👋</h2>
+<p>First, tell us about yourself.</p>
+
+<input id="name" placeholder="Enter your name">
+
+<select id="standard">
+<option value="">Select Standard</option>
+<option>5</option>
+<option>6</option>
+<option>7</option>
+<option>8</option>
+</select>
+
+<button onclick="startApp()">Continue</button>
+</div>
+
+
+<!-- HOME -->
+<div id="home" class="hidden">
+
+<div class="card">
+<h2 id="welcome"></h2>
+<p>Your SSC Study Dashboard</p>
+</div>
+
+<div class="card">
+<h2>📚 Subjects</h2>
+
+<div class="subject" onclick="openSubject('Maths')">
+➗ Maths — English
+</div>
+
+<div class="subject" onclick="openSubject('Science')">
+🔬 Science — English
+</div>
+
+<div class="subject" onclick="openSubject('English')">
+📖 English — English
+</div>
+
+<div class="subject" onclick="openSubject('Marathi')">
+📝 Marathi — Marathi
+</div>
+
+<div class="subject" onclick="openSubject('History & Civics')">
+🏛️ History & Civics — Marathi
+</div>
+
+<div class="subject" onclick="openSubject('Geography')">
+🌍 Geography — Marathi
+</div>
+
+<div class="subject" onclick="openSubject('Hindi')">
+🇮🇳 Hindi — Hindi
+</div>
+</div>
+
+<div class="card">
+<h2>🧠 Practice Quiz</h2>
+<button onclick="showQuiz()">Start Quiz</button>
+</div>
+
+<div class="card">
+<h2>⏱️ Study Timer</h2>
+<button onclick="showTimer()">Open Study Timer</button>
+</div>
+
+<div class="card">
+<h2>📝 Important Notes</h2>
+<button onclick="showNotes()">Open Important Notes</button>
+</div>
+
+<div class="card">
+<h2>📊 Weekly Streak</h2>
+<p id="streak">Study today to start your streak!</p>
+</div>
+
+</div>
+
+
+<!-- SUBJECT -->
+<div id="subjectPage" class="hidden card">
+<h2 id="subjectTitle"></h2>
+<p>Select a chapter:</p>
+
+<div class="subject" onclick="chapter('Chapter 1')">
+Chapter 1
+</div>
+
+<div class="subject" onclick="chapter('Chapter 2')">
+Chapter 2
+</div>
+
+<div class="subject" onclick="chapter('Chapter 3')">
+Chapter 3
+</div>
+
+<button onclick="goHome()">⬅ Back</button>
+</div>
+
+
+<!-- CHAPTER -->
+<div id="chapterPage" class="hidden card">
+<h2 id="chapterTitle"></h2>
+
+<h3>📄 Chapter PDF</h3>
+<p>PDF will be added from the Content/Admin Portal.</p>
+
+<button onclick="alert('Exercise answers will be added here.')">
+📘 Exercise Answers
+</button>
+
+<button onclick="showNotes()">
+📝 Important Points
+</button>
+
+<button onclick="showQuiz()">
+🧠 Chapter Test
+</button>
+
+<button onclick="goHome()">⬅ Home</button>
+</div>
+
+
+<!-- QUIZ -->
+<div id="quizPage" class="hidden card">
+<h2>🧠 Practice Quiz</h2>
+
+<p><b>Question 1:</b> Which subject is mainly studied in English?</p>
+
+<button onclick="answer(true)">Maths</button>
+<button onclick="answer(false)">Marathi</button>
+<button onclick="answer(false)">Hindi</button>
+
+<p id="quizResult"></p>
+
+<button onclick="goHome()">⬅ Home</button>
+</div>
+
+
+<!-- TIMER -->
+<div id="timerPage" class="hidden card">
+<h2>⏱️ Study Timer</h2>
+
+<div class="timer" id="timer">00:00:00</div>
+
+<button onclick="startTimer()">▶ Start</button>
+<button onclick="pauseTimer()">⏸ Pause</button>
+<button onclick="resetTimer()">🔄 Reset</button>
+
+<p>Study sessions will contribute to your weekly streak.</p>
+
+<button onclick="goHome()">⬅ Home</button>
+</div>
+
+
+<!-- NOTES -->
+<div id="notesPage" class="hidden card">
+<h2>📝 Important Notes</h2>
+
+<div class="note">
+<b>Maths — Chapter 1</b>
+<p>Important formulas and key points will appear here.</p>
+</div>
+
+<div class="note">
+<b>Science — Chapter 1</b>
+<p>Important definitions and revision points will appear here.</p>
+</div>
+
+<div class="note">
+<b>History — Chapter 1</b>
+<p>महत्त्वाचे मुद्दे येथे दिसतील.</p>
+</div>
+
+<div class="note">
+<b>Hindi — Chapter 1</b>
+<p>महत्वपूर्ण बिंदु यहाँ दिखाई देंगे।</p>
+</div>
+
+<button onclick="goHome()">⬅ Home</button>
+</div>
+
+</div>
+
+
+<script>
+
+let seconds=0;
+let timerInterval=null;
+
+function startApp(){
+
+ let name=document.getElementById("name").value;
+ let standard=document.getElementById("standard").value;
+
+ if(name==="" || standard===""){
+   alert("Please enter your name and standard.");
+   return;
+ }
+
+ localStorage.setItem("studentName",name);
+ localStorage.setItem("standard",standard);
+
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("home").classList.remove("hidden");
+
+ document.getElementById("welcome").innerText=
+ "Hello, "+name+"! 👋 Standard "+standard;
+}
+
+function hideAll(){
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("subjectPage").classList.add("hidden");
+ document.getElementById("chapterPage").classList.add("hidden");
+ document.getElementById("quizPage").classList.add("hidden");
+ document.getElementById("timerPage").classList.add("hidden");
+ document.getElementById("notesPage").classList.add("hidden");
+}
+
+function goHome(){
+ hideAll();
+ document.getElementById("home").classList.remove("hidden");
+}
+
+function openSubject(subject){
+ hideAll();
+ document.getElementById("subjectPage").classList.remove("hidden");
+ document.getElementById("subjectTitle").innerText=subject;
+}
+
+function chapter(name){
+ hideAll();
+ document.getElementById("chapterPage").classList.remove("hidden");
+ document.getElementById("chapterTitle").innerText=name;
+}
+
+function showQuiz(){
+ hideAll();
+ document.getElementById("quizPage").classList.remove("hidden");
+}
+
+function answer(correct){
+ if(correct){
+   document.getElementById("quizResult").innerText=
+   "✅ Correct! Great job!";
+ }else{
+   document.getElementById("quizResult").innerText=
+   "❌ Try again!";
+ }
+}
+
+function showTimer(){
+ hideAll();
+ document.getElementById("timerPage").classList.remove("hidden");
+}
+
+function updateTimer(){
+
+ let h=Math.floor(seconds/3600);
+ let m=Math.floor((seconds%3600)/60);
+ let s=seconds%60;
+
+ document.getElementById("timer").innerText=
+ String(h).padStart(2,"0")+":"+
+ String(m).padStart(2,"0")+":"+
+ String(s).padStart(2,"0");
+}
+
+function startTimer(){
+
+ if(timerInterval) return;
+
+ timerInterval=setInterval(function(){
+   seconds++;
+   updateTimer();
+ },1000);
+}
+
+function pauseTimer(){
+ clearInterval(timerInterval);
+ timerInterval=null;
+}
+
+function resetTimer(){
+ pauseTimer();
+ seconds=0;
+ updateTimer();
+}
+
+function showNotes(){
+ hideAll();
+ document.getElementById("notesPage").classList.remove("hidden");
+}
+
+window.onload=function(){
+
+ let name=localStorage.getItem("studentName");
+ let standard=localStorage.getItem("standard");
+
+ if(name && standard){
+   document.getElementById("login").classList.add("hidden");
+   document.getElementById("home").classList.remove("hidden");
+   document.getElementById("welcome").innerText=
+   "Hello, "+name+"! 👋 Standard "+standard;
+ }
+}
+
+</script>
+
+</body>
+  </html>
